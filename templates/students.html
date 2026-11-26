@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Students{% endblock %}
+{% block breadcrumb %}STUDENTS{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div><span class="eyebrow">STUDENT DIRECTORY</span><h1>All students</h1><p>Browse, search and manage your student records.</p></div>
+  <a class="btn btn-primary" href="{{ url_for('add_student') }}"><span class="button-plus">＋</span> Add student</a>
+</section>
+<section class="panel-card directory-panel">
+  <div class="directory-toolbar">
+    <form class="search-form" method="get" action="{{ url_for('students') }}">
+      <span class="search-icon">⌕</span>
+      <input type="search" name="q" value="{{ search }}" placeholder="Search by name or roll number..." aria-label="Search students">
+      {% if search %}<a class="clear-search" href="{{ url_for('students') }}">Clear</a>{% endif %}
+      <button class="btn btn-primary btn-sm" type="submit">Search</button>
+    </form>
+    <span class="result-count"><strong>{{ total }}</strong> student{{ '' if total == 1 else 's' }}</span>
+  </div>
+  {% if students %}
+    <div class="table-responsive">
+      <table class="table student-table directory-table align-middle mb-0">
+        <thead><tr><th>STUDENT</th><th>ROLL NUMBER</th><th>EMAIL</th><th>COURSE</th><th>SEMESTER</th><th>ADDED</th><th></th></tr></thead>
+        <tbody>
+        {% for student in students %}
+          <tr>
+            <td><a class="student-cell" href="{{ url_for('student_details', student_id=student.id) }}">
+              {% set image_url = signed_file_url(student.profile_image_url, inline=true) if student.profile_image_url else none %}
+              {% if image_url %}<img class="avatar" src="{{ image_url }}" alt="">
+              {% else %}<span class="avatar avatar-{{ loop.index % 5 }}">{{ student.full_name[:1]|upper }}</span>{% endif %}
+              <span class="student-name">{{ student.full_name }}<small>{{ student.phone }}</small></span>
+            </a></td>
+            <td><span class="roll-pill">{{ student.roll_number }}</span></td>
+            <td class="email-cell">{{ student.email }}</td>
+            <td>{{ student.course }}</td>
+            <td><span class="semester-pill">{{ student.semester }}</span></td>
+            <td class="date-cell">{{ student.created_at.strftime('%d %b %Y') }}</td>
+            <td><a class="row-arrow" href="{{ url_for('student_details', student_id=student.id) }}" aria-label="View {{ student.full_name }}">↗</a></td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% if total > per_page %}
+    <div class="pagination-row">
+      <span>Showing {{ (page - 1) * per_page + 1 }}–{{ [page * per_page, total]|min }} of {{ total }}</span>
+      <div class="pagination-actions">
+        {% if page > 1 %}<a class="btn btn-light btn-sm" href="{{ url_for('students', q=search, page=page - 1) }}">← Previous</a>{% endif %}
+        {% if page * per_page < total %}<a class="btn btn-light btn-sm" href="{{ url_for('students', q=search, page=page + 1) }}">Next →</a>{% endif %}
+      </div>
+    </div>
+    {% endif %}
+  {% else %}
+    <div class="empty-state"><span class="empty-icon">⌕</span><h3>{% if search %}No students found{% else %}No student records yet{% endif %}</h3><p>{% if search %}Try a different name or roll number.{% else %}Add a student to start building your directory.{% endif %}</p>{% if not search %}<a class="btn btn-primary" href="{{ url_for('add_student') }}">Add student</a>{% endif %}</div>
+  {% endif %}
+</section>
+{% endblock %}

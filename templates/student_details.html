@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}{{ student.full_name }}{% endblock %}
+{% block breadcrumb %}<a href="{{ url_for('students') }}">STUDENTS</a> / PROFILE{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div><span class="eyebrow">STUDENT PROFILE</span><h1>Student details</h1><p>Personal and academic information in one place.</p></div>
+  <div class="heading-actions"><a class="btn btn-outline-secondary" href="{{ url_for('students') }}">← All students</a><a class="btn btn-primary" href="{{ url_for('edit_student', student_id=student.id) }}">Edit details <span>↗</span></a></div>
+</section>
+<section class="profile-layout">
+  <article class="panel-card profile-main">
+    <div class="profile-hero">
+      {% if profile_url %}<img class="profile-photo" src="{{ profile_url }}" alt="{{ student.full_name }} profile photo">
+      {% else %}<span class="profile-photo profile-placeholder">{{ student.full_name[:1]|upper }}</span>{% endif %}
+      <div><span class="eyebrow">ROLL NUMBER · {{ student.roll_number }}</span><h2>{{ student.full_name }}</h2><span class="profile-course">{{ student.course }} <span>·</span> Semester {{ student.semester }}</span></div>
+    </div>
+    <div class="detail-section">
+      <div class="section-heading"><span class="eyebrow">PERSONAL INFORMATION</span></div>
+      <div class="detail-grid">
+        <div class="detail-item"><span>Email address</span><a href="mailto:{{ student.email }}">{{ student.email }}</a></div>
+        <div class="detail-item"><span>Phone number</span><a href="tel:{{ student.phone }}">{{ student.phone }}</a></div>
+        <div class="detail-item"><span>Roll number</span><strong>{{ student.roll_number }}</strong></div>
+        <div class="detail-item"><span>Record created</span><strong>{{ student.created_at.strftime('%d %B %Y') }}</strong></div>
+      </div>
+    </div>
+    <div class="detail-section academic-detail">
+      <div class="section-heading"><span class="eyebrow">ACADEMIC INFORMATION</span></div>
+      <div class="detail-grid">
+        <div class="detail-item"><span>Course / program</span><strong>{{ student.course }}</strong></div>
+        <div class="detail-item"><span>Current semester</span><strong>Semester {{ student.semester }}</strong></div>
+      </div>
+    </div>
+  </article>
+  <aside class="panel-card documents-card">
+    <div class="panel-heading"><div><span class="eyebrow">FILES & DOCUMENTS</span><h2>Student files</h2></div></div>
+    <p class="documents-intro">Files are stored privately in your configured Amazon S3 bucket.</p>
+    <div class="file-card">
+      <span class="file-icon image-file">▧</span>
+      <span class="file-info"><strong>Profile picture</strong><small>{% if student.profile_image_url %}Uploaded{% else %}Not uploaded{% endif %}</small></span>
+      {% if profile_url %}<a class="file-action" href="{{ profile_url }}" target="_blank" rel="noopener" aria-label="View profile picture">↗</a>{% endif %}
+    </div>
+    <div class="file-card">
+      <span class="file-icon document-file">▤</span>
+      <span class="file-info"><strong>Student document</strong><small>{% if student.document_url %}Uploaded{% else %}Not uploaded{% endif %}</small></span>
+      {% if document_url %}<a class="file-action" href="{{ document_url }}" target="_blank" rel="noopener" aria-label="Download document">↓</a>{% endif %}
+    </div>
+    <a class="btn btn-outline-primary w-100 upload-link" href="{{ url_for('upload_documents', student_id=student.id) }}">＋ Upload or replace files</a>
+    <div class="private-note"><span>◇</span> Download links expire after 15 minutes.</div>
+  </aside>
+</section>
+<section class="danger-zone">
+  <div><strong>Remove this student record</strong><p>This deletes the database record. S3 files are intentionally retained for manual review.</p></div>
+  <form method="post" action="{{ url_for('delete_student', student_id=student.id) }}" data-confirm="Delete this student record? This cannot be undone.">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="btn btn-outline-danger" type="submit">Delete record</button>
+  </form>
+</section>
+{% endblock %}

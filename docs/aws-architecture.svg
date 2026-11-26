@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title description">
+  <title id="title">Student Management System AWS Architecture</title>
+  <desc id="description">Browser traffic enters an Application Load Balancer in a custom VPC and routes to two Flask EC2 instances in an Auto Scaling group. The instances use a private S3 bucket, an optional private MySQL RDS database, IAM role permissions, and encrypted EBS volumes.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#709087"/>
+    </marker>
+    <style>
+      .bg{fill:#f5f8f6}.card{fill:#fff;stroke:#dbe7e2;stroke-width:2}.group{fill:#eff7f2;stroke:#a8cbbb;stroke-width:2;stroke-dasharray:8 6}.private{fill:#eef3fa;stroke:#b7c8db;stroke-width:2}.title{font:700 27px Arial,sans-serif;fill:#173641}.subtitle{font:14px Arial,sans-serif;fill:#70838a}.head{font:700 16px Arial,sans-serif;fill:#23454c}.body{font:13px Arial,sans-serif;fill:#60767c}.small{font:12px Arial,sans-serif;fill:#809194}.line{fill:none;stroke:#709087;stroke-width:3;marker-end:url(#arrow)}.dashed{fill:none;stroke:#91aaa1;stroke-width:2;stroke-dasharray:6 6;marker-end:url(#arrow)}.icon{fill:#e2f2e9}.icontext{font:700 17px Arial,sans-serif;fill:#18775f}
+    </style>
+  </defs>
+  <rect class="bg" width="1200" height="760" rx="18"/>
+  <text class="title" x="48" y="52">CampusDesk · AWS deployment architecture</text>
+  <text class="subtitle" x="49" y="78">A small Flask/MySQL student management system with private file storage and replaceable compute</text>
+
+  <rect class="card" x="55" y="288" width="155" height="105" rx="14"/>
+  <circle class="icon" cx="92" cy="324" r="20"/><text class="icontext" x="81" y="330">WEB</text>
+  <text class="head" x="78" y="365">Administrator</text>
+  <text class="small" x="82" y="383">Browser · HTTPS</text>
+
+  <rect class="group" x="260" y="145" width="885" height="480" rx="20"/>
+  <text class="head" x="285" y="176">Custom Amazon VPC · two Availability Zones</text>
+  <text class="small" x="285" y="198">Public subnets host the internet-facing ALB; app instances are reachable only from the ALB security group.</text>
+
+  <rect class="card" x="320" y="285" width="195" height="110" rx="14"/>
+  <circle class="icon" cx="359" cy="322" r="20"/><text class="icontext" x="349" y="328">ALB</text>
+  <text class="head" x="345" y="364">Application Load</text>
+  <text class="head" x="375" y="383">Balancer</text>
+  <text class="small" x="343" y="414">Listener · health checks</text>
+
+  <rect class="group" x="565" y="225" width="335" height="320" rx="17"/>
+  <text class="head" x="588" y="255">Auto Scaling group · min 2</text>
+  <rect class="card" x="594" y="280" width="276" height="95" rx="12"/>
+  <circle class="icon" cx="631" cy="315" r="17"/><text class="icontext" x="624" y="321">EC2</text>
+  <text class="head" x="659" y="316">Flask + Gunicorn</text>
+  <text class="body" x="659" y="340">AZ-a · Launch Template</text>
+  <text class="small" x="613" y="362">Encrypted EBS gp3 boot volume</text>
+  <rect class="card" x="594" y="400" width="276" height="95" rx="12"/>
+  <circle class="icon" cx="631" cy="435" r="17"/><text class="icontext" x="624" y="441">EC2</text>
+  <text class="head" x="659" y="436">Flask + Gunicorn</text>
+  <text class="body" x="659" y="460">AZ-b · replaces unhealthy hosts</text>
+  <text class="small" x="613" y="483">Encrypted EBS gp3 boot volume</text>
+
+  <rect class="private" x="945" y="265" width="165" height="95" rx="14"/>
+  <circle class="icon" cx="981" cy="301" r="18"/><text class="icontext" x="975" y="307">DB</text>
+  <text class="head" x="1008" y="302">MySQL</text>
+  <text class="body" x="966" y="332">RDS · private subnet</text>
+  <text class="small" x="969" y="350">Optional shared database</text>
+
+  <rect class="card" x="945" y="420" width="165" height="95" rx="14"/>
+  <circle class="icon" cx="981" cy="456" r="18"/><text class="icontext" x="970" y="462">S3</text>
+  <text class="head" x="1008" y="457">Amazon S3</text>
+  <text class="body" x="967" y="487">Private student files</text>
+  <text class="small" x="965" y="505">Short-lived download links</text>
+
+  <path class="line" d="M210 340 H315"/>
+  <path class="line" d="M515 340 H585"/>
+  <path class="line" d="M870 320 C900 320 910 310 938 310"/>
+  <path class="line" d="M870 450 C900 450 910 465 938 465"/>
+  <text class="small" x="222" y="324">HTTPS</text>
+  <text class="small" x="520" y="326">port 8000</text>
+
+  <rect class="card" x="340" y="665" width="240" height="60" rx="12"/>
+  <text class="head" x="365" y="691">IAM instance role</text>
+  <text class="small" x="365" y="711">S3 + Parameter Store, no keys</text>
+  <path class="dashed" d="M670 545 C655 605 580 635 485 662"/>
+
+  <rect class="card" x="640" y="665" width="280" height="60" rx="12"/>
+  <text class="head" x="666" y="691">VPC · IGW · route tables</text>
+  <text class="small" x="666" y="711">Security groups limit each connection</text>
+  <path class="dashed" d="M450 395 C440 560 565 620 682 662"/>
+</svg>

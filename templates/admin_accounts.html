@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Admin accounts{% endblock %}
+{% block breadcrumb %}ADMIN ACCOUNTS{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div><span class="eyebrow">ACCESS MANAGEMENT</span><h1>Admin accounts</h1><p>Only the primary administrator can create additional accounts.</p></div>
+</section>
+<section class="account-layout">
+  <article class="panel-card accounts-panel">
+    <div class="panel-heading">
+      <div><span class="eyebrow">AUTHORIZED USERS</span><h2>{{ admins|length }} account{{ '' if admins|length == 1 else 's' }}</h2></div>
+      <span class="account-lock">Private</span>
+    </div>
+    <div class="admin-list">
+      {% for admin in admins %}
+      <div class="admin-row">
+        <span class="avatar avatar-{{ loop.index % 5 }}">{{ admin.username[:1]|upper }}</span>
+        <span class="admin-identity"><strong>{{ admin.username }}</strong><small>{% if admin.is_superadmin %}Primary administrator{% else %}Administrator{% endif %}</small></span>
+        {% if admin.is_superadmin %}<span class="primary-badge">Primary</span>{% endif %}
+        <span class="admin-created">{{ admin.created_at.strftime('%d %b %Y') }}</span>
+      </div>
+      {% endfor %}
+    </div>
+    <p class="account-note">Passwords are stored as secure hashes and are never shown on this page.</p>
+  </article>
+  <article class="panel-card create-account-panel">
+    <div class="panel-heading"><div><span class="eyebrow">ADD A TEAM MEMBER</span><h2>Create account</h2></div></div>
+    <form method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label class="form-label" for="username">Username</label>
+      <input class="form-control" id="username" name="username" maxlength="80" autocomplete="off" required>
+      <label class="form-label mt-3" for="password">Account password</label>
+      <input class="form-control" id="password" name="password" type="password" minlength="12" maxlength="256" autocomplete="new-password" required>
+      <label class="form-label mt-3" for="confirm_password">Confirm password</label>
+      <input class="form-control" id="confirm_password" name="confirm_password" type="password" minlength="12" maxlength="256" autocomplete="new-password" required>
+      <p class="password-guidance">Use at least 12 characters. Share the password with the new administrator privately.</p>
+      <button class="btn btn-primary w-100" type="submit">Create administrator <span>→</span></button>
+    </form>
+  </article>
+</section>
+{% endblock %}

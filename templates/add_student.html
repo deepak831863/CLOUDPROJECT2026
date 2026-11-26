@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Add student{% endblock %}
+{% block breadcrumb %}<a href="{{ url_for('students') }}">STUDENTS</a> / ADD NEW{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div><span class="eyebrow">STUDENT DIRECTORY</span><h1>Add a student</h1><p>Create a new student record. You can add their photo and documents next.</p></div>
+  <a class="btn btn-outline-secondary" href="{{ url_for('students') }}">← Back to students</a>
+</section>
+<section class="form-panel">
+  <form method="post" class="student-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="form-section-title"><span class="section-number">01</span><div><h2>Personal information</h2><p>Basic details for this student record.</p></div></div>
+    <div class="row g-3">
+      <div class="col-md-6"><label class="form-label" for="full_name">Full name <span>*</span></label><input class="form-control" id="full_name" name="full_name" maxlength="120" value="{{ student.get('full_name', '') }}" required></div>
+      <div class="col-md-6"><label class="form-label" for="roll_number">Roll number <span>*</span></label><input class="form-control" id="roll_number" name="roll_number" maxlength="40" value="{{ student.get('roll_number', '') }}" required></div>
+      <div class="col-md-6"><label class="form-label" for="email">Email address <span>*</span></label><input class="form-control" id="email" name="email" type="email" maxlength="254" value="{{ student.get('email', '') }}" required></div>
+      <div class="col-md-6"><label class="form-label" for="phone">Phone number <span>*</span></label><input class="form-control" id="phone" name="phone" type="tel" maxlength="30" value="{{ student.get('phone', '') }}" required></div>
+    </div>
+    <div class="form-section-title section-spaced"><span class="section-number">02</span><div><h2>Academic details</h2><p>Course and current semester.</p></div></div>
+    <div class="row g-3">
+      <div class="col-md-7"><label class="form-label" for="course">Course / program <span>*</span></label><input class="form-control" id="course" name="course" maxlength="100" placeholder="e.g. B.Tech Computer Science" value="{{ student.get('course', '') }}" required></div>
+      <div class="col-md-5"><label class="form-label" for="semester">Semester <span>*</span></label><select class="form-select" id="semester" name="semester" required><option value="">Choose semester</option>{% for number in range(1, 13) %}<option value="{{ number }}" {% if student.get('semester')|string == number|string %}selected{% endif %}>Semester {{ number }}</option>{% endfor %}</select></div>
+    </div>
+    <div class="form-actions"><span><span>*</span> Required fields</span><div><a class="btn btn-light" href="{{ url_for('students') }}">Cancel</a><button class="btn btn-primary" type="submit">Save student <span>→</span></button></div></div>
+  </form>
+</section>
+{% endblock %}
